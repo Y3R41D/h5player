@@ -1,5 +1,6 @@
 import i18n from './i18n'
 import configManager from './configManager'
+import { openSiteHotkeysPanel } from './siteHotkeys'
 import { openInTab } from './helper'
 import version from './version'
 
@@ -358,6 +359,12 @@ const globalFunctional = {
         window.location.reload()
       }
     }
+  },
+
+  openSiteHotkeysPanel: {
+    title: () => `${i18n.t('hotkeys')} 「${i18n.t('localSetting')}」 (${window.location.host})`,
+    desc: () => `${i18n.t('hotkeys')} 「${i18n.t('localSetting')}」 (${window.location.host})`,
+    fn: () => openSiteHotkeysPanel()
   },
 
   toggleMouseControl: {

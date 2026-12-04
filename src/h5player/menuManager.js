@@ -42,6 +42,7 @@ let monkeyMenuList = [
     ...globalFunctional.toggleHotkeysStatus,
     disable: configManager.get('enableHotkeys') !== false
   },
+  { ...globalFunctional.openSiteHotkeysPanel },
   { ...globalFunctional.openCustomConfigurationEditor },
   /* 展开或收起菜单 */
   { ...globalFunctional.toggleExpandedOrCollapsedStateOfMonkeyMenu },
