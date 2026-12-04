@@ -166,22 +166,6 @@ The shortcut to activate video picture-in-picture is as follows:
 | ------------ | -------------------------------- |
 | shift+P      | Enter or exit picture-in-picture |
 
-In order to control the picture-in-picture video on other web pages, when you enter picture-in-picture mode, the plugin will start cross-TAB control capabilities.
-
-Some basic video control shortcuts can still be applied normally to the picture-in-picture video, such as:
-
-- Play/Pause
-- Speed/Volume control
-- Playback progress control
-
-::: tip
-Cross-TAB control allows you to exit picture-in-picture on another web page via the shortcut (shift+P) and retain 10s of cross-TAB control capability after exiting. This allows you to continue operations such as play/pause without switching back to the original webpage.
-:::
-
-::: warning
-After starting picture-in-picture, because cross-TAB control is initiated, some default shortcuts will become invalid. If you need to perform frequent keyboard operations on other web pages, it's recommended to close picture-in-picture first, otherwise it might cause unnecessary confusion.
-:::
-
 ## Video Panning and Zooming
 
 The script allows you to pan and zoom the video screen using shortcuts, which are as follows:

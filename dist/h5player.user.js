@@ -4553,124 +4553,6 @@ const monkeyMsg = {
 };
 
 /*!
- * @name         crossTabCtl.js
- * @description  跨Tab控制脚本逻辑
- * @version      0.0.1
- * @author       Blaze
- * @date         2019/11/21 上午11:56
- * @github       https://github.com/xxxily
- */
-
-
-const crossTabCtl = {
-  /* 在进行跨Tab控制时，排除转发的快捷键，以减少对重要快捷键的干扰 */
-  excludeShortcuts (event) {
-    if (!event || typeof event.keyCode === 'undefined') {
-      return false
-    }
-
-    const excludeKeyCode = ['c', 'v', 'f', 'd'];
-
-    if (event.ctrlKey || event.metaKey) {
-      const key = event.key.toLowerCase();
-      if (excludeKeyCode.includes(key)) {
-        return true
-      } else {
-        return false
-      }
-    } else {
-      return false
-    }
-  },
-  /* 意外退出的时候leavepictureinpicture事件并不会被调用，所以只能通过轮询来更新画中画信息 */
-  updatePictureInPictureInfo () {
-    setInterval(function () {
-      if (document.pictureInPictureElement) {
-        monkeyMsg.send('globalPictureInPictureInfo', {
-          usePictureInPicture: true
-        });
-      }
-    }, 1000 * 1.5);
-
-    /**
-     * 通过setInterval来更新globalPictureInPictureInfo会受页面可见性和性能策略影响而得不到更新
-     * 见： https://developer.mozilla.org/zh-CN/docs/Web/API/Page_Visibility_API
-     * 所以通过增加monkeyMsg广播机制来校准globalPictureInPictureInfo状态
-     */
-    monkeyMsg.broadcast(function () {
-      // console.log('[monkeyMsg][broadcast]', ...arguments)
-      if (document.pictureInPictureElement) {
-        monkeyMsg.send('globalPictureInPictureInfo', {
-          usePictureInPicture: true
-        });
-      }
-    });
-  },
-  /* 判断当前是否开启了画中画功能 */
-  hasOpenPictureInPicture () {
-    const data = monkeyMsg.get('globalPictureInPictureInfo');
-
-    /* 画中画的全局信息更新时间差在3s内，才认为当前开启了画中画模式，否则有可能意外退出，而没修改usePictureInPicture的值，造成误判 */
-    if (data && data.data) {
-      if (data.data.usePictureInPicture) {
-        return Math.abs(Date.now() - data.updateTime) < 1000 * 3
-      } else {
-        /**
-         * 检测到画中画已经被关闭，但还没关闭太久的话，允许有个短暂的时间段内让用户跨TAB控制视频
-         * 例如：暂停视频播放
-         */
-        return Math.abs(Date.now() - data.updateTime) < 1000 * 15
-      }
-    }
-
-    return false
-  },
-  /**
-   * 判断是否需要发送跨Tab控制按键信息
-   */
-  isNeedSendCrossTabCtlEvent () {
-    const t = crossTabCtl;
-
-    /* 画中画开启后，判断不在同一个Tab才发送事件 */
-    const data = monkeyMsg.get('globalPictureInPictureInfo');
-    if (t.hasOpenPictureInPicture() && data.tabId !== curTabId) {
-      return true
-    } else {
-      return false
-    }
-  },
-  crossTabKeydownEvent (event) {
-    const t = crossTabCtl;
-    /* 处于可编辑元素中不执行任何快捷键 */
-    const target = event.composedPath ? event.composedPath()[0] || event.target : event.target;
-    if (isEditableTarget(target)) return
-    if (t.isNeedSendCrossTabCtlEvent() && isRegisterKey(event) && !t.excludeShortcuts(event)) {
-      // 阻止事件冒泡和默认事件
-      event.stopPropagation();
-      event.preventDefault();
-
-      /* 广播按键消息，进行跨Tab控制 */
-      // keydownEvent里已经包含了globalKeydownEvent事件
-      // monkeyMsg.send('globalKeydownEvent', event)
-
-      return true
-    }
-  },
-  bindCrossTabEvent () {
-    const t = crossTabCtl;
-    if (t._hasBindEvent_) return
-    document.removeEventListener('keydown', t.crossTabKeydownEvent);
-    document.addEventListener('keydown', t.crossTabKeydownEvent, true);
-    t._hasBindEvent_ = true;
-  },
-  init () {
-    const t = crossTabCtl;
-    t.updatePictureInPictureInfo();
-    t.bindCrossTabEvent();
-  }
-};
-
-/*!
  * @name         index.js
  * @description  hookJs JS AOP切面编程辅助库
  * @version      0.0.1
@@ -12606,22 +12488,6 @@ const h5Player = {
       // debug.log('捕捉到鼠标点击事件：', event, offset, target)
     });
 
-    /* 画中画事件监听 */
-    needInitEvent && player.addEventListener('enterpictureinpicture', () => {
-      monkeyMsg.send('globalPictureInPictureInfo', {
-        usePictureInPicture: true
-      });
-      debug.log('enterpictureinpicture', player);
-    });
-    needInitEvent && player.addEventListener('leavepictureinpicture', () => {
-      t.leavepictureinpictureTime = Date.now();
-
-      monkeyMsg.send('globalPictureInPictureInfo', {
-        usePictureInPicture: false
-      });
-      debug.log('leavepictureinpicture', player);
-    });
-
     // if (debug.isDebugMode()) {}
 
     /* 记录player使用过的src */
@@ -12715,12 +12581,6 @@ const h5Player = {
         this.hotkeysRunner.setCombinationKeysMonitor(window.top);
       }
     }
-  },
-
-  /* 刚关闭画中画不久，此段时间内允许跨TAB控制 */
-  isLeavepictureinpictureAwhile () {
-    const t = this;
-    return t.leavepictureinpictureTime && (Date.now() - t.leavepictureinpictureTime < 1000 * 10)
   },
 
   /**
@@ -14867,27 +14727,15 @@ const h5Player = {
      * 操作节流控制，减少按键消息频率，
      * 注意，开启节流控制后导致复合按键（如：shift+s）没法生效
      */
-    if (!crossTabCtl.hasOpenPictureInPicture() && !t.hasCrossOriginVideoDetected) {
+    if (!t.hasCrossOriginVideoDetected) {
       triggerFakeEvent = throttle(triggerFakeEvent, 80);
     }
 
     /* 注册响应来自按键消息的广播的事件 */
     monkeyMsg.on('globalKeydownEvent', async (name, oldVal, newVal, remote) => {
-      if (remote) {
-        if (isInCrossOriginFrame()) {
-          /**
-           * 同处跨域受限页面，且都处于可见状态，大概率处于同一个Tab标签里，但不是100%
-           * tabId一致则100%为同一标签下
-           */
-          if (document.visibilityState === 'visible' && newVal.originTab) {
-            triggerFakeEvent(name, oldVal, newVal, remote);
-          }
-        } else if (crossTabCtl.hasOpenPictureInPicture()) {
-          /* 跨Tab控制画中画里面的视频播放 */
-          if (!newVal.originTab && (document.pictureInPictureElement || t.isLeavepictureinpictureAwhile())) {
-            triggerFakeEvent(name, oldVal, newVal, remote);
-          }
-        }
+      /* 只响应同一Tab（跨域iframe）内的按键广播，其他Tab的操作互不影响 */
+      if (remote && newVal.originTab && isInCrossOriginFrame() && document.visibilityState === 'visible') {
+        triggerFakeEvent(name, oldVal, newVal, remote);
       }
     });
 
@@ -15059,9 +14907,6 @@ async function h5PlayerInit () {
         }, shadowRoot);
       });
     });
-
-    /* 初始化跨Tab控制逻辑 */
-    crossTabCtl.init();
 
     if (isInIframe()) {
       debug.log('h5Player init suc, in iframe:');

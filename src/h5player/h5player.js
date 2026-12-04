@@ -8,7 +8,6 @@ import videoCapturer from '../libs/videoCapturer/index'
 import MouseObserver from '../libs/MouseObserver/index'
 import i18n from './i18n'
 import monkeyMsg from './monkeyMsg'
-import crossTabCtl from './crossTabCtl'
 import debug from './debug'
 import hackDefineProperty from './hackDefineProperty'
 import { menuRegister, addMenu, registerH5playerMenus } from './menuManager'
@@ -315,22 +314,6 @@ const h5Player = {
       // debug.log('捕捉到鼠标点击事件：', event, offset, target)
     })
 
-    /* 画中画事件监听 */
-    needInitEvent && player.addEventListener('enterpictureinpicture', () => {
-      monkeyMsg.send('globalPictureInPictureInfo', {
-        usePictureInPicture: true
-      })
-      debug.log('enterpictureinpicture', player)
-    })
-    needInitEvent && player.addEventListener('leavepictureinpicture', () => {
-      t.leavepictureinpictureTime = Date.now()
-
-      monkeyMsg.send('globalPictureInPictureInfo', {
-        usePictureInPicture: false
-      })
-      debug.log('leavepictureinpicture', player)
-    })
-
     // if (debug.isDebugMode()) {}
 
     /* 记录player使用过的src */
@@ -424,12 +407,6 @@ const h5Player = {
         this.hotkeysRunner.setCombinationKeysMonitor(window.top)
       }
     }
-  },
-
-  /* 刚关闭画中画不久，此段时间内允许跨TAB控制 */
-  isLeavepictureinpictureAwhile () {
-    const t = this
-    return t.leavepictureinpictureTime && (Date.now() - t.leavepictureinpictureTime < 1000 * 10)
   },
 
   /**
@@ -2588,27 +2565,15 @@ const h5Player = {
      * 操作节流控制，减少按键消息频率，
      * 注意，开启节流控制后导致复合按键（如：shift+s）没法生效
      */
-    if (!crossTabCtl.hasOpenPictureInPicture() && !t.hasCrossOriginVideoDetected) {
+    if (!t.hasCrossOriginVideoDetected) {
       triggerFakeEvent = throttle(triggerFakeEvent, 80)
     }
 
     /* 注册响应来自按键消息的广播的事件 */
     monkeyMsg.on('globalKeydownEvent', async (name, oldVal, newVal, remote) => {
-      if (remote) {
-        if (isInCrossOriginFrame()) {
-          /**
-           * 同处跨域受限页面，且都处于可见状态，大概率处于同一个Tab标签里，但不是100%
-           * tabId一致则100%为同一标签下
-           */
-          if (document.visibilityState === 'visible' && newVal.originTab) {
-            triggerFakeEvent(name, oldVal, newVal, remote)
-          }
-        } else if (crossTabCtl.hasOpenPictureInPicture()) {
-          /* 跨Tab控制画中画里面的视频播放 */
-          if (!newVal.originTab && (document.pictureInPictureElement || t.isLeavepictureinpictureAwhile())) {
-            triggerFakeEvent(name, oldVal, newVal, remote)
-          }
-        }
+      /* 只响应同一Tab（跨域iframe）内的按键广播，其他Tab的操作互不影响 */
+      if (remote && newVal.originTab && isInCrossOriginFrame() && document.visibilityState === 'visible') {
+        triggerFakeEvent(name, oldVal, newVal, remote)
       }
     })
 
@@ -2780,9 +2745,6 @@ async function h5PlayerInit () {
         }, shadowRoot)
       })
     })
-
-    /* 初始化跨Tab控制逻辑 */
-    crossTabCtl.init()
 
     if (isInIframe()) {
       debug.log('h5Player init suc, in iframe:')

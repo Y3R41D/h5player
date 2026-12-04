@@ -47,7 +47,6 @@ Moreover, it also offers the ability to fast forward short pre/post rolls, speed
 - Speed control memory.
 - Video zooming.
 - Picture-in-picture capability.
-- Cross-Tab control of picture-in-picture.
 - Video screenshot feature.
 - Audio instance control.
 - Offline storage of video/audio files.
