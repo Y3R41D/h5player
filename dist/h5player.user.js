@@ -1786,291 +1786,291 @@ const configManager = new ConfigManager({
     enableHotkeys: true,
     hotkeys: [
       {
-        desc: '网页全屏',
+        desc: 'Toggle web fullscreen',
         key: 'shift+enter',
         command: 'setWebFullScreen',
         /* 如需禁用快捷键，将disabled设为true */
         disabled: false
       },
       {
-        desc: '全屏',
+        desc: 'Toggle fullscreen',
         key: 'enter',
         command: 'setFullScreen'
       },
       {
-        desc: '切换画中画模式',
+        desc: 'Toggle picture-in-picture',
         key: 'shift+p',
         command: 'togglePictureInPicture'
       },
       {
-        desc: '视频截图',
+        desc: 'Capture screenshot',
         key: 'shift+s',
         command: 'capture'
       },
       {
-        desc: '启用或禁止自动恢复播放进度功能',
+        desc: 'Toggle restore playback progress',
         key: 'shift+r',
         command: 'switchRestorePlayProgressStatus'
       },
       {
-        desc: '垂直镜像翻转',
+        desc: 'Flip vertically',
         key: 'shift+m',
         command: 'setMirror',
         args: [true]
       },
       {
-        desc: '水平镜像翻转',
+        desc: 'Flip horizontally',
         key: 'm',
         command: 'setMirror'
       },
       {
-        desc: '下载音视频文件（实验性功能）',
+        desc: 'Download media (experimental)',
         key: 'shift+d',
         command: 'mediaDownload'
       },
       {
-        desc: '缩小视频画面 -0.05',
+        desc: 'Scale down -0.05',
         key: 'shift+x',
         command: 'setScaleDown',
         args: -0.05
       },
       {
-        desc: '放大视频画面 +0.05',
+        desc: 'Scale up +0.05',
         key: 'shift+c',
         command: 'setScaleUp',
         args: 0.05
       },
       {
-        desc: '恢复视频画面',
+        desc: 'Reset transform',
         key: 'shift+z',
         command: 'resetTransform'
       },
       {
-        desc: '画面向右移动10px',
+        desc: 'Move right 10px',
         key: 'shift+arrowright',
         command: 'setTranslateRight',
         args: 10
       },
       {
-        desc: '画面向左移动10px',
+        desc: 'Move left 10px',
         key: 'shift+arrowleft',
         command: 'setTranslateLeft',
         args: -10
       },
       {
-        desc: '画面向上移动10px',
+        desc: 'Move up 10px',
         key: 'shift+arrowup',
         command: 'setTranslateUp',
         args: 10
       },
       {
-        desc: '画面向下移动10px',
+        desc: 'Move down 10px',
         key: 'shift+arrowdown',
         command: 'setTranslateDown',
         args: -10
       },
       {
-        desc: '前进5秒',
+        desc: 'Seek forward 5s',
         key: 'arrowright',
         command: 'setCurrentTimeUp',
         args: 5
       },
       {
-        desc: '后退5秒',
+        desc: 'Seek backward 5s',
         key: 'arrowleft',
         command: 'setCurrentTimeDown',
         args: -5
       },
       {
-        desc: '前进30秒',
+        desc: 'Seek forward 30s',
         key: 'ctrl+arrowright',
         command: 'setCurrentTimeUp',
         args: [30]
       },
       {
-        desc: '后退30秒',
+        desc: 'Seek backward 30s',
         key: 'ctrl+arrowleft',
         command: 'setCurrentTimeDown',
         args: [-30]
       },
       {
-        desc: '音量升高 5%',
+        desc: 'Volume up 5%',
         key: 'arrowup',
         command: 'setVolumeUp',
         args: [0.05]
       },
       {
-        desc: '音量降低 5%',
+        desc: 'Volume down 5%',
         key: 'arrowdown',
         command: 'setVolumeDown',
         args: [-0.05]
       },
       {
-        desc: '音量升高 20%',
+        desc: 'Volume up 20%',
         key: 'ctrl+arrowup',
         command: 'setVolumeUp',
         args: [0.2]
       },
       {
-        desc: '音量降低 20%',
+        desc: 'Volume down 20%',
         key: 'ctrl+arrowdown',
         command: 'setVolumeDown',
         args: [-0.2]
       },
       {
-        desc: '切换暂停/播放',
+        desc: 'Toggle play/pause',
         key: 'space',
         command: 'switchPlayStatus'
       },
       {
-        desc: '减速播放',
+        desc: 'Play slower',
         key: 'x',
         command: 'setPlaybackRateDown',
         args: -0.1
       },
       {
-        desc: '加速播放',
+        desc: 'Play faster',
         key: 'c',
         command: 'setPlaybackRateUp',
         args: 0.1
       },
       {
-        desc: '正常速度播放',
+        desc: 'Reset playback speed',
         key: 'z',
         command: 'resetPlaybackRate'
       },
       {
-        desc: '设置1x的播放速度',
+        desc: 'Set speed 1x',
         key: 'Digit1',
         command: 'setPlaybackRatePlus',
         args: 1
       },
       {
-        desc: '设置1x的播放速度',
+        desc: 'Set speed 1x',
         key: 'Numpad1',
         command: 'setPlaybackRatePlus',
         args: 1
       },
       {
-        desc: '设置2x的播放速度',
+        desc: 'Set speed 2x',
         key: 'Digit2',
         command: 'setPlaybackRatePlus',
         args: 2
       },
       {
-        desc: '设置2x的播放速度',
+        desc: 'Set speed 2x',
         key: 'Numpad2',
         command: 'setPlaybackRatePlus',
         args: 2
       },
       {
-        desc: '设置3x的播放速度',
+        desc: 'Set speed 3x',
         key: 'Digit3',
         command: 'setPlaybackRatePlus',
         args: 3
       },
       {
-        desc: '设置3x的播放速度',
+        desc: 'Set speed 3x',
         key: 'Numpad3',
         command: 'setPlaybackRatePlus',
         args: 3
       },
       {
-        desc: '设置4x的播放速度',
+        desc: 'Set speed 4x',
         key: 'Digit4',
         command: 'setPlaybackRatePlus',
         args: 4
       },
       {
-        desc: '设置4x的播放速度',
+        desc: 'Set speed 4x',
         key: 'Numpad4',
         command: 'setPlaybackRatePlus',
         args: 4
       },
       {
-        desc: '下一帧',
+        desc: 'Next frame',
         key: 'F',
         command: 'freezeFrame',
         args: 1
       },
       {
-        desc: '上一帧',
+        desc: 'Previous frame',
         key: 'D',
         command: 'freezeFrame',
         args: -1
       },
       {
-        desc: '增加亮度',
+        desc: 'Increase brightness',
         key: 'E',
         command: 'setBrightnessUp'
       },
       {
-        desc: '减少亮度',
+        desc: 'Decrease brightness',
         key: 'W',
         command: 'setBrightnessDown'
       },
       {
-        desc: '增加对比度',
+        desc: 'Increase contrast',
         key: 'T',
         command: 'setContrastUp'
       },
       {
-        desc: '减少对比度',
+        desc: 'Decrease contrast',
         key: 'R',
         command: 'setContrastDown'
       },
       {
-        desc: '增加饱和度',
+        desc: 'Increase saturation',
         key: 'U',
         command: 'setSaturationUp'
       },
       {
-        desc: '减少饱和度',
+        desc: 'Decrease saturation',
         key: 'Y',
         command: 'setSaturationDown'
       },
       {
-        desc: '增加色相',
+        desc: 'Increase hue',
         key: 'O',
         command: 'setHueUp'
       },
       {
-        desc: '减少色相',
+        desc: 'Decrease hue',
         key: 'I',
         command: 'setHueDown'
       },
       {
-        desc: '模糊增加 1 px',
+        desc: 'Increase blur 1px',
         key: 'K',
         command: 'setBlurUp'
       },
       {
-        desc: '模糊减少 1 px',
+        desc: 'Decrease blur 1px',
         key: 'J',
         command: 'setBlurDown'
       },
       {
-        desc: '图像复位',
+        desc: 'Reset filters',
         key: 'Q',
         command: 'resetFilterAndTransform'
       },
       {
-        desc: '画面旋转 90 度',
+        desc: 'Rotate 90°',
         key: 'S',
         command: 'setRotate'
       },
       {
-        desc: '播放下一集',
+        desc: 'Play next episode',
         key: 'N',
         command: 'setNextVideo'
       },
       {
-        desc: '插入debugger断点',
+        desc: 'Insert debugger breakpoint',
         key: 'ctrl+shift+alt+d',
         command: 'debuggerNow'
       },
       {
-        desc: '执行JS脚本',
+        desc: 'Run JS script',
         key: 'ctrl+j ctrl+s',
         command: () => {
           alert('自定义JS脚本');
@@ -2130,6 +2130,16 @@ const configManager = new ConfigManager({
   }
 });
 
+/* Hotkey descriptions saved by older configs are Chinese; map them to the English defaults by command + args */
+const defaultHotkeys = configManager.opts.config.hotkeys.map(item => ({ desc: item.desc, command: item.command, args: item.args }));
+
+function hotkeyLabel (item) {
+  if (!item || !/[一-鿿]/.test(item.desc || '')) { return item && item.desc }
+  const match = defaultHotkeys.find(def => def.command === item.command && JSON.stringify(def.args) === JSON.stringify(item.args)) ||
+    defaultHotkeys.find(def => def.key === item.key);
+  return match ? match.desc : item.desc
+}
+
 async function initUiConfigManager () {
   const isUiConfigPage = location.href.indexOf('h5player.anzz.top/tools/json-editor') > -1 || location.href.indexOf('h5player.anzz.site/tools/json-editor') > -1;
   const isUiConfigMode = location.href.indexOf('saveHandlerName=saveH5PlayerConfig') > -1;
@@ -2141,6 +2151,7 @@ async function initUiConfigManager () {
     if (Array.isArray(config.hotkeys)) {
       /* 给hotkeys的各自项添加disabled选项，以便在界面侧可以快速禁用或启用某个项 */
       config.hotkeys.forEach(item => {
+        item.desc = hotkeyLabel(item) || item.desc;
         if (item.disabled === undefined) {
           item.disabled = false;
         }
@@ -2167,7 +2178,8 @@ async function initUiConfigManager () {
 
   let checkCount = 0;
   function checkJSONEditor (pageWindow) {
-    if (!pageWindow.JSONEditor) {
+    /* The JSONEditor library exists before main.js creates the editor instance */
+    if (!pageWindow.jsonEditor || typeof pageWindow.jsonEditor.set !== 'function') {
       if (checkCount < 30) {
         setTimeout(() => {
           checkCount++;
@@ -5198,7 +5210,8 @@ function hotkeyFromEvent (event) {
 
 function getHotkeys () {
   const hotkeys = configManager.get('hotkeys');
-  return Array.isArray(hotkeys) ? JSON.parse(JSON.stringify(hotkeys)) : []
+  if (!Array.isArray(hotkeys)) { return [] }
+  return JSON.parse(JSON.stringify(hotkeys)).map(item => ({ ...item, desc: hotkeyLabel(item) || item.desc }))
 }
 
 function hasLocalOverride () {
@@ -5229,7 +5242,7 @@ function makeButton (text, onClick) {
 function openSiteHotkeysPanel () {
   if (document.getElementById('h5player-site-hotkeys')) { return }
 
-  let hotkeys = getHotkeys();
+  const hotkeys = getHotkeys();
   let captureIndex = null;
 
   const overlay = document.createElement('div');

@@ -4,7 +4,7 @@
  * @version      0.0.1
  * @github       https://github.com/xxxily/h5player
  */
-import configManager from './configManager'
+import configManager, { hotkeyLabel } from './configManager'
 
 const MODIFIER_KEYS = ['control', 'shift', 'alt', 'meta', 'capslock']
 
@@ -24,7 +24,8 @@ function hotkeyFromEvent (event) {
 
 function getHotkeys () {
   const hotkeys = configManager.get('hotkeys')
-  return Array.isArray(hotkeys) ? JSON.parse(JSON.stringify(hotkeys)) : []
+  if (!Array.isArray(hotkeys)) { return [] }
+  return JSON.parse(JSON.stringify(hotkeys)).map(item => ({ ...item, desc: hotkeyLabel(item) || item.desc }))
 }
 
 function hasLocalOverride () {
@@ -55,7 +56,7 @@ function makeButton (text, onClick) {
 export function openSiteHotkeysPanel () {
   if (document.getElementById('h5player-site-hotkeys')) { return }
 
-  let hotkeys = getHotkeys()
+  const hotkeys = getHotkeys()
   let captureIndex = null
 
   const overlay = document.createElement('div')
