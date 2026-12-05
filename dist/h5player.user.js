@@ -42,6 +42,7 @@
 // @license      GPL
 // ==/UserScript==
 (function (w) { if (w) { w.name = 'h5player' } })()
+
 /* 保存重要的原始函数，防止被外部脚本污染 */
 const originalMethods = {
   Object: {
@@ -2084,7 +2085,7 @@ const configManager = new ConfigManager({
       longPressTime: 600
     },
     ui: {
-      enable: true,
+      enable: false,
       alwaysShow: false,
 
       /* UI模块的相关配置 */

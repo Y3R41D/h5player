@@ -321,7 +321,7 @@ const configManager = new ConfigManager({
       longPressTime: 600
     },
     ui: {
-      enable: true,
+      enable: false,
       alwaysShow: false,
 
       /* UI模块的相关配置 */
